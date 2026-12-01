@@ -37,7 +37,7 @@ Prices were checked in November 2026. The per-message cost assumes Claude Haiku 
 ## Features
 
 - **Hold and talk** in any app: Messages, WhatsApp, WeChat, Slack, email, notes.
-- **Switch styles in a keystroke**: Original, Friendly Tone, Diplomatic, Manager, Airtight, Silly and Flirty are built in.
+- **Switch styles in a keystroke**: Original, Friendly Tone, Diplomatic, Corporate Speak, Authoritative, Airtight, Zen, Gen Z, Mom Text, Silly and Flirty are built in. Hide the ones you don't want, and the shortcut only cycles through the rest.
 - **Make your own styles**: paste chats or any text, or add chat screenshots, and Rizz learns how it sounds. Or write the instructions yourself.
 - **Speech recognition runs on your Mac.** Your recordings never leave it.
 

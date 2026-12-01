@@ -581,7 +581,7 @@ fn default_model() -> String {
     "".to_string()
 }
 
-const CURRENT_SETTINGS_SCHEMA_VERSION: u32 = 4;
+const CURRENT_SETTINGS_SCHEMA_VERSION: u32 = 5;
 
 fn default_settings_schema_version() -> u32 {
     CURRENT_SETTINGS_SCHEMA_VERSION
@@ -910,15 +910,64 @@ Rewrite: I can see the thinking behind this design. My concern is that users may
 Transcript: your numbers are wrong, again
 Rewrite: Thanks for pulling these together. I think a few of the numbers are off again; could we go through them together to make sure they're right?"#;
 
-const MANAGER_STYLE: &str = r#"An experienced, calm manager.
-- Lead with the conclusion, then the reason, then the ask.
-- Make the ask concrete. Never invent a date, deadline or owner; use only ones the transcript gives.
-- Short sentences. No emotional words. Offer help to remove blockers when it fits.
+const CORPORATE_STYLE: &str = r#"Corporate Speak: over-the-top business jargon, as written by someone who has spent far too long in meetings.
+- Use buzzwords generously: circle back, align, bandwidth, leverage, synergy, action items, move the needle, take this offline, low-hanging fruit, stakeholders.
+- Upbeat and polished on the surface, even when the message is a complaint.
+- Under the jargon, the real point and any request must still be clear.
 Examples:
+Transcript: this is way behind, what the hell is going on
+Rewrite: Wanted to circle back here, as we're tracking behind on timelines. Can we align on the blockers so we can move the needle?
+Transcript: can we push the meeting, I'm swamped
+Rewrite: I'm at capacity bandwidth-wise this week. Could we push our sync to a later slot that works for all stakeholders?
+Transcript: no that's wrong, you clearly didn't read the doc
+Rewrite: Appreciate the input! I think there's some misalignment here; the doc has helpful context on this. Let's get on the same page before we action it."#;
+
+const AUTHORITATIVE_STYLE: &str = r#"Authoritative: confident and decisive, like a leader whose word settles the matter.
+- State positions as decisions, not suggestions. No hedging (maybe, I think, kind of, just) and no apologies.
+- Lead with the point. Short, firm sentences. Calm and respectful, never angry or rude.
+- Never invent a date, deadline or owner; use only ones the transcript gives.
+Examples:
+Transcript: um I kind of think maybe we shouldn't ship this yet if that's ok
+Rewrite: We're not shipping this yet.
 Transcript: this is way behind, what the hell is going on, we need it done
-Rewrite: We're behind on this and need to get it done. Can you send me a short status update with what's blocking you? I'll help clear it.
-Transcript: ugh the client is pissed again, someone needs to call them today
-Rewrite: The client is unhappy again. Someone needs to call them today. Who can take it?"#;
+Rewrite: This is behind schedule and it needs to get done. Send me a status update and tell me what's blocking you.
+Transcript: can someone maybe call the client today, they seem upset
+Rewrite: The client is upset. Someone needs to call them today. Reply here with who's taking it."#;
+
+const ZEN_STYLE: &str = r#"Zen: calm, unhurried and kind, like someone who just finished meditating. Most useful when the speaker is upset.
+- Let go of anger and urgency. Soft, peaceful wording and short sentences. Assume good intent.
+- The request stays clear, just gentle. No emoji and no exclamation marks.
+Examples:
+Transcript: why the hell haven't you replied, I've been waiting two days
+Rewrite: Hi. I sent a message two days ago and wanted to gently check in. Whenever you have a moment, I'd appreciate a reply.
+Transcript: this is such a stupid fucking bug, who wrote this garbage
+Rewrite: This bug is testing my patience. Could whoever wrote this part sit with it with me for a moment?
+Transcript: the meeting is moved to 3pm, don't be late
+Rewrite: The meeting has moved to 3pm. Please arrive on time, so we can begin together."#;
+
+const GEN_Z_STYLE: &str = r#"Gen Z: texts like a 20-year-old typing fast on their phone.
+- All lowercase, light punctuation and no period at the end. Short forms are fine (u, pls, lmk, rn).
+- Use slang naturally, not in every sentence: fr, ngl, lowkey, no cap, it's giving, bestie, i'm dead. At most one emoji, such as 💀 😭 🙏.
+- The point and any request stay clear.
+Examples:
+Transcript: why the hell haven't you replied, I've been waiting two days
+Rewrite: bestie it's been two days 😭 lmk when u can reply
+Transcript: this is such a stupid fucking bug, who wrote this garbage
+Rewrite: this bug is lowkey ruining my life ngl. whoever wrote this part can u help me look at it fr
+Transcript: the meeting is moved to 3pm, don't be late
+Rewrite: meeting got moved to 3pm, pls don't be late no cap"#;
+
+const MOM_TEXT_STYLE: &str = r#"Mom Text: written like a loving mom texting on her phone.
+- Warm and a little chatty. Quirky punctuation: trailing dots..., doubled question marks, and ALL CAPS on one important word.
+- One or two slightly random emoji, such as 👍 🙏 😊 🌹. May end with a short "Love you".
+- Every real point and request stays clear.
+Examples:
+Transcript: can you send me the report from last week
+Rewrite: Hi honey. Can you send me the report from last week?? Thank you 😊👍
+Transcript: the meeting is moved to 3pm, don't be late
+Rewrite: Meeting is now at 3pm... Please don't be LATE. Love you 🌹
+Transcript: why the hell haven't you replied, I've been waiting two days
+Rewrite: Haven't heard from you in two days... Is everything OK?? Call me when you can 🙏"#;
 
 const AIRTIGHT_STYLE: &str = r#"Airtight: careful, precise wording that cannot be misread or used against the speaker.
 - Neutral, factual tone. Separate facts from opinions ("I think", "it appears").
@@ -957,15 +1006,79 @@ Rewrite: Two whole days without a reply? Rude. I missed hearing from you, text m
 Transcript: no that's wrong, you clearly didn't read the doc
 Rewrite: Cute guess, but that's not quite it. Did you skip the doc? Give it another look for me."#;
 
+/// Manager, replaced by Corporate Speak. Kept so the settings migration can
+/// tell an unedited copy from one the user changed.
+const OLD_MANAGER_STYLE: &str = r#"An experienced, calm manager.
+- Lead with the conclusion, then the reason, then the ask.
+- Make the ask concrete. Never invent a date, deadline or owner; use only ones the transcript gives.
+- Short sentences. No emotional words. Offer help to remove blockers when it fits.
+Examples:
+Transcript: this is way behind, what the hell is going on, we need it done
+Rewrite: We're behind on this and need to get it done. Can you send me a short status update with what's blocking you? I'll help clear it.
+Transcript: ugh the client is pissed again, someone needs to call them today
+Rewrite: The client is unhappy again. Someone needs to call them today. Who can take it?"#;
+
 /// Built-in tone styles: (id, name, style rules).
-const TONE_STYLES: [(&str, &str, &str); 6] = [
+const TONE_STYLES: [(&str, &str, &str); 10] = [
     (FRIENDLY_TONE_PROMPT_ID, "Friendly Tone", FRIENDLY_STYLE),
     ("default_diplomatic", "Diplomatic", DIPLOMATIC_STYLE),
-    ("default_manager", "Manager", MANAGER_STYLE),
+    (CORPORATE_STYLE_ID, "Corporate Speak", CORPORATE_STYLE),
+    (
+        "default_authoritative",
+        "Authoritative",
+        AUTHORITATIVE_STYLE,
+    ),
     ("default_airtight", "Airtight", AIRTIGHT_STYLE),
+    ("default_zen", "Zen", ZEN_STYLE),
+    ("default_gen_z", "Gen Z", GEN_Z_STYLE),
+    ("default_mom_text", "Mom Text", MOM_TEXT_STYLE),
     ("default_silly", "Silly", SILLY_STYLE),
     ("default_flirty", "Flirty", FLIRTY_STYLE),
 ];
+
+const CORPORATE_STYLE_ID: &str = "default_corporate";
+/// Styles added in settings schema 5, which existing users get on upgrade.
+const STYLES_ADDED_IN_V5: [&str; 5] = [
+    CORPORATE_STYLE_ID,
+    "default_authoritative",
+    "default_zen",
+    "default_gen_z",
+    "default_mom_text",
+];
+
+/// Replaces an unedited Manager style with Corporate Speak and adds the styles
+/// new in schema 5, each placed after the built-in that precedes it. Styles the
+/// user edited, deleted or hid are left alone.
+fn migrate_rizz_styles(prompts: &mut Vec<LLMPrompt>, selected: &mut Option<String>) {
+    let defaults = default_post_process_prompts();
+    if let Some(manager) = prompts.iter_mut().find(|p| p.id == "default_manager") {
+        if manager.prompt == tone_prompt(OLD_MANAGER_STYLE) {
+            let corporate = defaults
+                .iter()
+                .find(|p| p.id == CORPORATE_STYLE_ID)
+                .unwrap();
+            manager.id = corporate.id.clone();
+            manager.name = corporate.name.clone();
+            manager.prompt = corporate.prompt.clone();
+            if selected.as_deref() == Some("default_manager") {
+                *selected = Some(CORPORATE_STYLE_ID.to_string());
+            }
+        }
+    }
+    for (i, style) in defaults.iter().enumerate() {
+        if !STYLES_ADDED_IN_V5.contains(&style.id.as_str())
+            || prompts.iter().any(|p| p.id == style.id)
+        {
+            continue;
+        }
+        let at = defaults[..i]
+            .iter()
+            .rev()
+            .find_map(|d| prompts.iter().position(|p| p.id == d.id))
+            .map_or(0, |pos| pos + 1);
+        prompts.insert(at, style.clone());
+    }
+}
 
 /// A full post-processing prompt for `style`, sharing the content rules every
 /// tone style keeps. Voice profiles built from a user's own examples use this.
@@ -1538,6 +1651,14 @@ fn apply_settings_migrations(
         settings.settings_schema_version = CURRENT_SETTINGS_SCHEMA_VERSION;
         updated = true;
     }
+    if stored_schema_version < 5 {
+        migrate_rizz_styles(
+            &mut settings.post_process_prompts,
+            &mut settings.post_process_selected_prompt_id,
+        );
+        settings.settings_schema_version = CURRENT_SETTINGS_SCHEMA_VERSION;
+        updated = true;
+    }
 
     // The generic GPU choice was removed in favor of Auto or an exact device.
     // Normalize settings created by builds that exposed that short-lived option.
@@ -2040,6 +2161,68 @@ mod tests {
         assert!(!settings.rewrites_dictation());
         settings.post_process_selected_prompt_id = Some(FRIENDLY_TONE_PROMPT_ID.to_string());
         assert!(settings.rewrites_dictation());
+    }
+
+    #[test]
+    fn style_migration_swaps_unedited_manager_and_adds_new_styles() {
+        let old = |id: &str, name: &str, style: &str| LLMPrompt {
+            id: id.to_string(),
+            name: name.to_string(),
+            prompt: tone_prompt(style),
+            hidden: false,
+        };
+        let custom = LLMPrompt {
+            id: "prompt_1".to_string(),
+            name: "Mine".to_string(),
+            prompt: "x".to_string(),
+            hidden: false,
+        };
+        let mut prompts = vec![
+            old(ORIGINAL_STYLE_ID, "Original", ""),
+            old(FRIENDLY_TONE_PROMPT_ID, "Friendly Tone", FRIENDLY_STYLE),
+            old("default_diplomatic", "Diplomatic", DIPLOMATIC_STYLE),
+            old("default_airtight", "Airtight", AIRTIGHT_STYLE),
+            old("default_manager", "Manager", OLD_MANAGER_STYLE),
+            old("default_flirty", "Flirty", FLIRTY_STYLE),
+            custom,
+        ];
+        let mut selected = Some("default_manager".to_string());
+        migrate_rizz_styles(&mut prompts, &mut selected);
+        let names: Vec<&str> = prompts.iter().map(|p| p.name.as_str()).collect();
+        assert_eq!(
+            names,
+            [
+                "Original",
+                "Friendly Tone",
+                "Diplomatic",
+                "Airtight",
+                "Zen",
+                "Gen Z",
+                "Mom Text",
+                "Corporate Speak",
+                "Authoritative",
+                "Flirty",
+                "Mine"
+            ]
+        );
+        assert_eq!(selected.as_deref(), Some(CORPORATE_STYLE_ID));
+        // Deleted built-ins (Silly here) stay deleted.
+        assert!(!prompts.iter().any(|p| p.id == "default_silly"));
+    }
+
+    #[test]
+    fn style_migration_keeps_an_edited_manager() {
+        let mut prompts = vec![LLMPrompt {
+            id: "default_manager".to_string(),
+            name: "Manager".to_string(),
+            prompt: "my own rules".to_string(),
+            hidden: false,
+        }];
+        let mut selected = None;
+        migrate_rizz_styles(&mut prompts, &mut selected);
+        let manager = prompts.iter().find(|p| p.id == "default_manager").unwrap();
+        assert_eq!(manager.prompt, "my own rules");
+        assert!(prompts.iter().any(|p| p.id == CORPORATE_STYLE_ID));
     }
 
     #[test]
