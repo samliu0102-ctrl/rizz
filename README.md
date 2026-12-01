@@ -2,9 +2,23 @@
 
 # Rizz
 
-Say it plainly. Rizz says it the way you want, and types it wherever your cursor is.
+**Talk instead of typing, and get the message in the tone you need.**
 
-Hold a shortcut and talk → your speech becomes text on your Mac → AI rewrites it in the style you picked → it's pasted for you.
+Rizz is a free Mac app. Hold two keys, say what you mean in your own words, and Rizz types a polished version wherever your cursor is: Slack, Gmail, iMessage, WhatsApp, WeChat or any other app.
+
+> **You say:** "ugh can we push the meeting, I'm swamped, maybe thursday"
+>
+> **Diplomatic:** "Would it be possible to move our meeting to Thursday? I'm stretched thin this week and want to give it proper attention."
+>
+> **Friendly:** "Hey! Any chance we could push to Thursday? This week got away from me 😅"
+
+It's for you if you:
+
+- write a lot of messages and would rather talk than type
+- write in a second language and want to sound natural
+- have typed and deleted the same hard message three times
+
+How it works: you talk → your Mac turns speech into text → AI rewrites it in the style you picked → it's pasted for you.
 
 ## Why Rizz
 
@@ -108,6 +122,10 @@ CMAKE_POLICY_VERSION_MINIMUM=3.5 bun run tauri build --bundles app
 ```
 
 `scripts/build-rizz.sh` signs the app with a local certificate named "Rizz Local Signing", so macOS keeps its permissions across rebuilds. Without that certificate, use the commands above.
+
+## License
+
+[MIT](LICENSE). You can use, change and share Rizz freely, including in commercial products, as long as you keep the copyright notice.
 
 ## Credits
 
