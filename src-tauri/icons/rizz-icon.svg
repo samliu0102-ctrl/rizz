@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="glass">
+      <path d="M302 346 H722 Q742 346 728 362 L512 588 L296 362 Q282 346 302 346 Z"/>
+    </clipPath>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="#FF5A3C"/>
+  <line x1="648" y1="272" x2="480" y2="459" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round"/>
+  <path d="M302 346 H722 Q742 346 728 362 L512 588 L296 362 Q282 346 302 346 Z" fill="#FFFFFF"/>
+  <g clip-path="url(#glass)">
+    <line x1="660" y1="259" x2="480" y2="459" stroke="#FF5A3C" stroke-width="24"/>
+  </g>
+  <circle cx="480" cy="459" r="46" fill="#FF5A3C"/>
+  <rect x="497" y="570" width="30" height="160" fill="#FFFFFF"/>
+  <rect x="400" y="718" width="224" height="42" rx="21" fill="#FFFFFF"/>
+</svg>

@@ -96,7 +96,7 @@ export const Welcome: React.FC<WelcomeProps> = ({ progress, onContinue }) => {
           <Mascot size={44} animation={wave ? "wave" : null} />
           {/* eslint-disable-next-line i18next/no-literal-string */}
           <span className="text-[34px] font-semibold tracking-tight leading-none">
-            Rizz
+            Rizz Flow
           </span>
         </div>
         <ScreenHeader

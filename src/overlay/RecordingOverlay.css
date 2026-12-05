@@ -32,6 +32,31 @@
   --ov-base-h: 40px; /* control-row height (.sbase) */
   --ov-cap-max-h: 64px; /* max height of the scrolling live-text region */
 }
+
+/* The pill is always Ink with a coral accent, in both themes, so it reads the
+   same over any app (DESIGN.md). Redeclared here, not on :root, so the derived
+   greys resolve against the ink palette instead of the window theme. */
+.ov-stage {
+  --color-text: var(--dark-color-text);
+  --color-background: var(--dark-color-background);
+  --color-logo-primary: #ff5a3c;
+  --color-warning: var(--dark-color-warning);
+  --color-error: var(--dark-color-error);
+  --color-ink-2: color-mix(in srgb, var(--color-text) 60%, transparent);
+  --color-line: color-mix(in srgb, var(--color-mid-gray) 28%, transparent);
+  --color-wash: color-mix(in srgb, var(--color-mid-gray) 14%, transparent);
+  --s-surface: color-mix(in srgb, var(--color-background) 96%, transparent);
+  --s-accent: var(--color-logo-primary);
+  --s-accent-soft: color-mix(
+    in srgb,
+    var(--color-logo-primary) 24%,
+    transparent
+  );
+  --s-muted: var(--color-ink-2);
+  --s-faint: var(--color-ink-3);
+  --s-border: color-mix(in srgb, #fff 12%, transparent);
+  --s-hair: var(--color-wash);
+}
 /* ============================================================
    Unified overlay stage — one fixed, transparent container shared by the compact
    pill and the Live panel (both render the same `.scard` base). The card is

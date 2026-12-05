@@ -630,9 +630,9 @@ pub fn tray_tooltip() -> String {
 
 fn version_label() -> String {
     if cfg!(debug_assertions) {
-        format!("Rizz v{} (Dev)", env!("CARGO_PKG_VERSION"))
+        format!("Rizz Flow v{} (Dev)", env!("CARGO_PKG_VERSION"))
     } else {
-        format!("Rizz v{}", env!("CARGO_PKG_VERSION"))
+        format!("Rizz Flow v{}", env!("CARGO_PKG_VERSION"))
     }
 }
 

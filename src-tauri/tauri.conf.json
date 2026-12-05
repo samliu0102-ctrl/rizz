@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Rizz",
+  "productName": "Rizz Flow",
   "version": "0.10.1",
   "identifier": "app.rizz.desktop",
   "build": {
